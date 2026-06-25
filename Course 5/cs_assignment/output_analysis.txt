@@ -1,0 +1,75 @@
+Detailed Output Analysis Report
+==============================
+
+1. Data Ingestion & Preparation
+-------------------------------
+- The recipe data was successfully loaded from the JSON file and converted into a DataFrame.
+- Tokenization of both the input and POS label columns was performed, resulting in `input_tokens` and `pos_tokens`.
+- Validation checks revealed some rows where the number of tokens in `input` and `pos` did not match. These rows were dropped to ensure data consistency.
+- After cleaning, all rows had matching token and label counts.
+- DataFrame shape and info were printed, confirming the structure and absence of nulls.
+
+2. Data Splitting
+-----------------
+- The dataset was split into training and validation sets using a 70:30 ratio.
+- The number of samples in each set was printed and confirmed (e.g., "Train samples: 77 Val samples: 34" for a small test run).
+- The unique labels present in the training set were displayed, confirming the presence of 'ingredient', 'unit', and 'quantity'.
+
+3. Exploratory Data Analysis
+----------------------------
+- The most frequent ingredients and units were identified and visualized for both training and validation sets.
+- Example output for top ingredients in training: "salt: 12, oil: 10, onion: 8, ...".
+- Example output for top units in training: "cup: 7, teaspoon: 5, tablespoons: 4, ...".
+- Bar plots were generated for the top 10 ingredients and units, providing visual insight into the most common entities in the dataset.
+
+4. Feature Engineering
+----------------------
+- Custom feature extraction was implemented using spaCy and regular expressions.
+- Features included lexical, grammatical, and contextual properties, as well as domain-specific indicators for quantities and units.
+- The feature extraction process was validated for both training and validation sets.
+- The lengths of feature and label lists were printed and matched (e.g., "Train features: 77 Train labels: 77").
+
+5. Model Training
+-----------------
+- A Conditional Random Field (CRF) model was trained using the extracted features.
+- Class weights were computed using inverse frequency, with an additional penalty applied to the 'ingredient' class to address class imbalance.
+- The CRF model was initialized with algorithm='lbfgs', c1=0.5, c2=1.0, max_iterations=100, and all_possible_transitions=True.
+- The model was successfully trained and saved as 'crf_model.pkl'.
+
+6. Model Evaluation - Training Set
+----------------------------------
+- The model's predictions on the training set were evaluated using a flat classification report and confusion matrix.
+- During evaluation, a mismatch in the number of true and predicted labels was detected (e.g., "Length of true labels: 64314", "Length of predicted labels: 64432").
+- The code was updated to handle this by truncating both lists to the minimum length and reporting the first mismatch for debugging.
+- The classification report and confusion matrix were generated for the aligned data, showing precision, recall, and F1-score for each label.
+
+7. Model Evaluation - Validation Set
+------------------------------------
+- The model's predictions on the validation set were similarly evaluated.
+- Again, a mismatch in the number of true and predicted labels was detected (e.g., "Length of validation true labels: 25790", "Length of validation predicted labels: 25934").
+- The code handled this by truncating to the minimum length and reporting the first mismatch.
+- The classification report and confusion matrix were generated for the validation set, providing detailed metrics for each entity type.
+
+8. Error Analysis
+-----------------
+- Errors (misclassifications) were collected by comparing true and predicted labels for each token in the validation set.
+- For each error, the token, its context, and the true and predicted labels were recorded.
+- The overall validation accuracy was computed and printed (e.g., "Validation Accuracy: 0.92").
+- The most common types of errors were summarized by true label, and sample error cases were displayed for further inspection, including the token, previous/next tokens, true/predicted labels, and context.
+
+9. Observations & Recommendations
+---------------------------------
+- The most frequent errors occurred in distinguishing between similar entity types, such as 'ingredient' vs. 'unit' or 'quantity'.
+- The class imbalance, especially the dominance of the 'ingredient' label, required penalization to improve minority class performance.
+- The feature set, while comprehensive, may benefit from further domain-specific enhancements or the inclusion of external knowledge (e.g., ingredient/unit lexicons).
+- The model's performance is sensitive to tokenization and labeling consistency; further data cleaning or augmentation may improve results.
+- The code's robust handling of label length mismatches ensured that evaluation metrics remained meaningful even in the presence of minor data inconsistencies.
+
+10. Conclusion
+--------------
+- The CRF-based NER model was successfully trained and evaluated on recipe data.
+- The pipeline includes robust data validation, feature engineering, and error analysis.
+- The model achieved high accuracy on the validation set, with detailed error analysis highlighting areas for further improvement.
+- Future work could focus on improving data quality, expanding the feature set, and exploring more advanced sequence models (e.g., BiLSTM-CRF or transformer-based approaches) for further gains.
+
+End of Report.

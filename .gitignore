@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+
+# Virtual environments
+env/
+venv/
+.venv/
+venv*/
+ENV/
+env*/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-workspace
+*.sublime-project
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment / secrets
+.env
+*.env
+.env.*
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Logs
+*.log
+
+# Python packaging / builds
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# MLflow / experiment tracking
+mlruns/
